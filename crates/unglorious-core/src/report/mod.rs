@@ -74,7 +74,11 @@ impl System {
     }
 
     fn rule_directories(&self) -> Vec<&'static str> {
-        let mut directories = vec!["/etc/udev/rules.d", "/usr/lib/udev/rules.d"];
+        let mut directories = vec![
+            "/etc/udev/rules.d",
+            "/usr/local/lib/udev/rules.d",
+            "/usr/lib/udev/rules.d",
+        ];
         directories.retain(|d| self.root.join(&d[1..]).join(UDEV_RULE).exists());
         directories
     }

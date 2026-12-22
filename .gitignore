@@ -12,3 +12,7 @@
 *.dll
 *.node
 /vendor-extract/
+
+# Arch package builds
+/packaging/arch/*
+!/packaging/arch/PKGBUILD

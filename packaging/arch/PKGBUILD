@@ -1,0 +1,54 @@
+# Maintainer: SkyfaR <forgejo@skyfar.de>
+pkgname=unglorious-git
+pkgver=0.1.0.r1.g0000000
+pkgrel=1
+pkgdesc='Settings for the GMMK PRO keyboard: lighting, keys, macros and profiles'
+arch=(x86_64)
+url='https://forgejo.skyfar.de/LevelXStudios/unglorious'
+license=('GPL-3.0-or-later AND OFL-1.1 AND MIT')
+depends=(glibc hicolor-icon-theme libgcc libstdc++ qt6-base qt6-declarative qt6-svg)
+makedepends=(cargo git qt6-shadertools qt6-tools)
+optdepends=('xdg-desktop-portal: file dialogs of the desktop')
+provides=(unglorious)
+conflicts=(unglorious)
+# Objects of the C++ part cannot be linked with the link time optimisation of GCC.
+options=(!lto)
+source=("unglorious::git+$url.git")
+sha256sums=(SKIP)
+
+pkgver() {
+    cd unglorious
+    local version
+    version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+    printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+    cd unglorious
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+# The same for build() and check(), or everything is built twice.
+_environment() {
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=/build"
+}
+
+build() {
+    cd unglorious
+    _environment
+    cargo build --frozen --release -p unglorious-cli -p unglorious-gui
+}
+
+check() {
+    cd unglorious
+    _environment
+    cargo test --frozen --release
+}
+
+package() {
+    cd unglorious
+    CARGO_TARGET_DIR=target DESTDIR=$pkgdir PREFIX=/usr packaging/install.sh
+    install -d "$pkgdir/usr/share/licenses"
+    mv "$pkgdir/usr/share/licenses/unglorious" "$pkgdir/usr/share/licenses/$pkgname"
+}

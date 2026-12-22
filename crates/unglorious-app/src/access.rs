@@ -18,7 +18,11 @@ pub struct AccessHelp {
 
 /// `root` is `/` except in tests and in the demo.
 pub(crate) fn help(root: &Path) -> AccessHelp {
-    let directories = ["etc/udev/rules.d", "usr/lib/udev/rules.d"];
+    let directories = [
+        "etc/udev/rules.d",
+        "usr/local/lib/udev/rules.d",
+        "usr/lib/udev/rules.d",
+    ];
     let rule_installed = directories
         .iter()
         .any(|directory| root.join(directory).join(UDEV_RULE).exists());

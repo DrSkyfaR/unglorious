@@ -20,7 +20,7 @@ pub fn run() -> ExitCode {
     let mut app = QGuiApplication::new();
     session::qobject::quit_on_signal();
     // Connects the window with its desktop file, which has the icon.
-    QGuiApplication::set_desktop_file_name(&QString::from("de.skyfar.Unglorious"));
+    QGuiApplication::set_desktop_file_name(&QString::from("de.levelxstudios.Unglorious"));
     let mut engine = QQmlApplicationEngine::new();
     if let Some(mut engine) = engine.as_mut() {
         // A window that cannot be made must not leave a process behind.

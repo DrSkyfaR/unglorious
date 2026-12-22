@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The addresses of the screenshots are added with the first release. -->
 <component type="desktop-application">
-  <id>de.skyfar.Unglorious</id>
+  <id>de.levelxstudios.Unglorious</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Unglorious</name>
   <summary>Settings for the GMMK PRO keyboard</summary>
   <summary xml:lang="de">Einstellungen für die Tastatur GMMK PRO</summary>
-  <developer id="de.skyfar">
+  <developer id="de.levelxstudios">
     <name>Unglorious contributors</name>
     <name xml:lang="de">Mitwirkende an Unglorious</name>
   </developer>
@@ -32,8 +32,8 @@
   <url type="homepage">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
   <url type="bugtracker">https://forgejo.skyfar.de/LevelXStudios/unglorious/issues</url>
   <url type="vcs-browser">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
-  <launchable type="desktop-id">de.skyfar.Unglorious.desktop</launchable>
-  <icon type="stock">de.skyfar.Unglorious</icon>
+  <launchable type="desktop-id">de.levelxstudios.Unglorious.desktop</launchable>
+  <icon type="stock">de.levelxstudios.Unglorious</icon>
   <branding>
     <color type="primary" scheme_preference="light">#CBD2D1</color>
     <color type="primary" scheme_preference="dark">#181D1F</color>
