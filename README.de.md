@@ -55,13 +55,46 @@ makepkg -si
 
 Zieh danach das Kabel der Tastatur kurz ab und steck es wieder ein, damit die Zugriffsregel gilt.
 
-### Andere Distributionen
+### Debian und Ubuntu
 
-Fertige Pakete gibt es noch nicht. Zum Bauen brauchst du Rust 1.89 oder neuer, einen C++-Compiler und Qt 6.8
-oder neuer mit den Entwicklungsdateien von Qt Base und Qt Declarative, Qt Shader Tools (`qsb`) und Qt Tools
-(`lrelease`). Zum Starten wird außerdem Qt SVG gebraucht. Gebaut wurde es bisher nur mit Qt 6.12.
+Für Debian 13, Ubuntu 26.04 und neuer, auf 64-Bit-Rechnern mit Intel- oder AMD-Prozessor. Lade die `.deb`-Datei
+von der [Seite mit den Versionen](https://github.com/DrSkyfaR/unglorious/releases) herunter und installiere sie
+in dem Ordner, in dem sie liegt:
 
 ```sh
+sudo apt install ./unglorious_*_amd64.deb
+```
+
+### Fedora
+
+Für Fedora 44 und neuer, auf den gleichen Rechnern. Lade die `.rpm`-Datei von der
+[Seite mit den Versionen](https://github.com/DrSkyfaR/unglorious/releases) herunter und installiere sie in dem
+Ordner, in dem sie liegt:
+
+```sh
+sudo dnf install ./unglorious-*.x86_64.rpm
+```
+
+Diese Pakete aktualisieren sich nicht von selbst. Lösch für eine neue Version die alte Datei und installiere die
+neue auf dem gleichen Weg.
+
+Wenn du Unglorious vorher selbst gebaut hast, entferne zuerst diese Fassung, sonst startet weiter sie:
+
+```sh
+sudo rm /usr/local/bin/unglorious /usr/local/bin/unglorious-gui \
+    /usr/local/share/applications/de.levelxstudios.Unglorious.desktop \
+    /usr/local/lib/udev/rules.d/70-unglorious.rules
+```
+
+### Andere Distributionen
+
+Zum Bauen brauchst du Rust 1.89 oder neuer, einen C++-Compiler, den Linker `lld` oder `mold` und Qt 6.8
+oder neuer mit den Entwicklungsdateien von Qt Base und Qt Declarative, Qt Shader Tools (`qsb`) und Qt Tools
+(`lrelease`). Zum Starten wird außerdem Qt SVG gebraucht.
+
+```sh
+git clone https://forgejo.skyfar.de/LevelXStudios/unglorious.git
+cd unglorious
 cargo build --release -p unglorious-cli -p unglorious-gui
 sudo PREFIX=/usr/local packaging/install.sh
 sudo udevadm control --reload

@@ -7,7 +7,8 @@ Item {
     id: place
     required property var modelData
     required property int index
-    required property Keyboard picture
+    // Not `Keyboard`: Qt before 6.11 cannot load two types that need each other.
+    required property var picture
     readonly property bool strip: modelData.index === Board.SIDES
     readonly property bool selected: picture.use === "keys" && Store.selected === modelData.index
     readonly property bool isTabStop: picture.usable.some(k => k.index === picture.current) ? picture.current === modelData.index : index === 0

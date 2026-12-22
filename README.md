@@ -54,13 +54,43 @@ makepkg -si
 
 Then unplug the keyboard and plug it in again, so that the access rule takes effect.
 
-### Other distributions
+### Debian and Ubuntu
 
-There are no packages yet. To build it you need Rust 1.89 or newer, a C++ compiler and Qt 6.8 or newer with
-the development files of Qt Base and Qt Declarative, Qt Shader Tools (`qsb`) and Qt Tools (`lrelease`).
-Qt SVG is needed to run it. So far it was only built with Qt 6.12.
+For Debian 13, Ubuntu 26.04 and newer, on 64-bit computers with an Intel or AMD processor. Download the `.deb`
+file from the [releases](https://github.com/DrSkyfaR/unglorious/releases) and install it from the folder it is in:
 
 ```sh
+sudo apt install ./unglorious_*_amd64.deb
+```
+
+### Fedora
+
+For Fedora 44 and newer, on the same computers. Download the `.rpm` file from the
+[releases](https://github.com/DrSkyfaR/unglorious/releases) and install it from the folder it is in:
+
+```sh
+sudo dnf install ./unglorious-*.x86_64.rpm
+```
+
+These packages do not update themselves. For a new version, delete the old file and install the new one the same way.
+
+If you built Unglorious yourself before, remove that copy first, or it would still be started:
+
+```sh
+sudo rm /usr/local/bin/unglorious /usr/local/bin/unglorious-gui \
+    /usr/local/share/applications/de.levelxstudios.Unglorious.desktop \
+    /usr/local/lib/udev/rules.d/70-unglorious.rules
+```
+
+### Other distributions
+
+To build it you need Rust 1.89 or newer, a C++ compiler, the linker `lld` or `mold`, and Qt 6.8 or newer with
+the development files of Qt Base and Qt Declarative, Qt Shader Tools (`qsb`) and Qt Tools (`lrelease`). Qt SVG
+is needed to run it.
+
+```sh
+git clone https://forgejo.skyfar.de/LevelXStudios/unglorious.git
+cd unglorious
 cargo build --release -p unglorious-cli -p unglorious-gui
 sudo PREFIX=/usr/local packaging/install.sh
 sudo udevadm control --reload

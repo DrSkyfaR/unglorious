@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The addresses of the screenshots are added with the first release. -->
 <component type="desktop-application">
   <id>de.levelxstudios.Unglorious</id>
   <metadata_license>CC0-1.0</metadata_license>
@@ -29,6 +28,32 @@
     <p>This is free software of volunteers. It is not made or supported by Glorious.</p>
     <p xml:lang="de">Dies ist freie Software von Freiwilligen. Sie wird nicht von Glorious hergestellt oder unterstützt.</p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Light effects with a live preview</caption>
+      <caption xml:lang="de">Lichteffekte mit Vorschau</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/lighting-dark-en.png</image>
+      <image type="source" width="1280" height="800" xml:lang="de">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/lighting-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A new function for a key</caption>
+      <caption xml:lang="de">Eine neue Funktion für eine Taste</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/keys-dark-en.png</image>
+      <image type="source" width="1280" height="800" xml:lang="de">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/keys-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Macros</caption>
+      <caption xml:lang="de">Makros</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/macros-dark-en.png</image>
+      <image type="source" width="1280" height="800" xml:lang="de">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/macros-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Keyboard and profiles</caption>
+      <caption xml:lang="de">Tastatur und Profile</caption>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/device-dark-en.png</image>
+      <image type="source" width="1280" height="800" xml:lang="de">https://raw.githubusercontent.com/DrSkyfaR/unglorious/v0.1.0/docs/design/screenshots/app/device-dark.png</image>
+    </screenshot>
+  </screenshots>
   <url type="homepage">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
   <url type="bugtracker">https://github.com/DrSkyfaR/unglorious/issues</url>
   <url type="vcs-browser">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
@@ -57,6 +82,12 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.1.1" date="2026-12-23">
+      <description>
+        <p>Packages for Debian, Ubuntu and Fedora. The ready-made programs keep running after an update of Qt.</p>
+        <p xml:lang="de">Pakete für Debian, Ubuntu und Fedora. Die fertigen Programme laufen nach einem Update von Qt weiter.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-22">
       <description>
         <p>First version.</p>
