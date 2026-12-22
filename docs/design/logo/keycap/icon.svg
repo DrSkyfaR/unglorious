@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Unglorious</title>
+  <defs>
+    <linearGradient id="ug-light" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="480"><stop offset="0" stop-color="#E86C00"/><stop offset="0.5" stop-color="#FF8000"/><stop offset="0.8" stop-color="#FF8C1A"/><stop offset="1" stop-color="#FFC069"/></linearGradient>
+    <linearGradient id="ug-slot" gradientUnits="userSpaceOnUse" x1="0" y1="284" x2="0" y2="56"><stop offset="0" stop-color="#FFD79E"/><stop offset="0.5" stop-color="#FF8F1F"/><stop offset="1" stop-color="#E86C00"/></linearGradient>
+    <linearGradient id="ug-skirt" gradientUnits="userSpaceOnUse" x1="0" y1="72" x2="0" y2="446"><stop offset="0" stop-color="#424E53"/><stop offset="1" stop-color="#1C2326"/></linearGradient>
+    <linearGradient id="ug-lip" gradientUnits="userSpaceOnUse" x1="0" y1="32" x2="0" y2="380"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.8" stop-color="#D3DBD9"/><stop offset="1" stop-color="#A3AEAB"/></linearGradient>
+    <linearGradient id="ug-dish" gradientUnits="userSpaceOnUse" x1="0" y1="41" x2="0" y2="356"><stop offset="0" stop-color="#D3DBD9"/><stop offset="1" stop-color="#FAFCFB"/></linearGradient>
+    <linearGradient id="ug-hollow" gradientUnits="userSpaceOnUse" x1="106" y1="0" x2="406" y2="0"><stop offset="0" stop-color="#14181A" stop-opacity="0.10"/><stop offset="0.75" stop-color="#14181A" stop-opacity="0"/></linearGradient>
+    <path id="ug-cap" d="M120 72 H190 A16 16 0 0 1 206 88 V246 A50 50 0 0 0 256 296 A50 50 0 0 0 306 246 V88 A16 16 0 0 1 322 72 H392 A56 56 0 0 1 448 128 V314 A132 132 0 0 1 316 446 H196 A132 132 0 0 1 64 314 V128 A56 56 0 0 1 120 72 Z"/>
+    <path id="ug-face" d="M137 41 H171 A12 12 0 0 1 183 53 V212 A73 73 0 0 0 256 285 A73 73 0 0 0 329 212 V53 A12 12 0 0 1 341 41 H375 A31 31 0 0 1 406 72 V262 A94 94 0 0 1 312 356 H200 A94 94 0 0 1 106 262 V72 A31 31 0 0 1 137 41 Z"/>
+  </defs>
+  <!-- light under the cap -->
+  <path fill="url(#ug-light)" d="M120 56H392A76 76 0 0 1 468 132V328A152 152 0 0 1 316 480H196A152 152 0 0 1 44 328V132A76 76 0 0 1 120 56Z"/>
+  <path fill="url(#ug-slot)" d="M200 58H312V300H200Z"/>
+  <!-- skirt, its foot lit by stacked strokes instead of a blur -->
+  <use xlink:href="#ug-cap" fill="url(#ug-skirt)"/>
+  <g fill="none" stroke="#FF8000" stroke-opacity=".12">
+    <use xlink:href="#ug-cap" stroke-width="4"/>
+    <use xlink:href="#ug-cap" stroke-width="8"/>
+    <use xlink:href="#ug-cap" stroke-width="12"/>
+    <use xlink:href="#ug-cap" stroke-width="16"/>
+    <use xlink:href="#ug-cap" stroke-width="20"/>
+    <use xlink:href="#ug-cap" stroke-width="24"/>
+    <use xlink:href="#ug-cap" stroke-width="28"/>
+    <use xlink:href="#ug-cap" stroke-width="32"/>
+  </g>
+  <!-- top: rounded lip and dished face -->
+  <path fill="url(#ug-lip)" d="M136 32 H172 A20 20 0 0 1 192 52 V212 A64 64 0 0 0 256 276 A64 64 0 0 0 320 212 V52 A20 20 0 0 1 340 32 H376 A40 40 0 0 1 416 72 V272 A108 108 0 0 1 308 380 H204 A108 108 0 0 1 96 272 V72 A40 40 0 0 1 136 32 Z"/>
+  <use xlink:href="#ug-face" fill="url(#ug-dish)"/>
+  <use xlink:href="#ug-face" fill="url(#ug-hollow)"/>
+</svg>

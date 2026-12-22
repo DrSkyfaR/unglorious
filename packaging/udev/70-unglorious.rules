@@ -1,0 +1,17 @@
+# Unglorious: lets the logged-in user configure supported keyboards.
+#
+# Only the settings interface of the original firmware is opened. It carries no
+# key presses. Do not extend this to other interfaces: every program of the user
+# could then read what is typed. The protocol check keeps out QMK firmware, which
+# uses the same ids but can report keys on interface 02. It is confirmed for
+# 320F:5046; on another model a mismatch only means that access stays closed.
+
+ACTION=="remove", GOTO="unglorious_end"
+SUBSYSTEM!="hidraw", GOTO="unglorious_end"
+KERNELS=="0003:320F:5044.*|0003:320F:5046.*|0003:320F:5092.*|0003:320F:5093.*", GOTO="unglorious_keyboard"
+GOTO="unglorious_end"
+
+LABEL="unglorious_keyboard"
+ATTRS{bInterfaceNumber}=="02", ATTRS{bInterfaceProtocol}=="02", TAG+="uaccess"
+
+LABEL="unglorious_end"

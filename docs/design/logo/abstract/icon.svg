@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Unglorious</title>
+  <!-- Grid: 32 units = 1 px at 16 px. Stem 5, counter 4, rim and seam 1, key cap 3 x 3. -->
+  <defs>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="400" cy="112" r="420">
+      <stop offset="0" stop-color="#FFA23D"/>
+      <stop offset=".3" stop-color="#FF8A12"/>
+      <stop offset=".6" stop-color="#FF8000"/>
+      <stop offset="1" stop-color="#F47600"/>
+    </radialGradient>
+    <linearGradient id="skirt" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="448">
+      <stop offset="0" stop-color="#1E2528"/>
+      <stop offset="1" stop-color="#0B0E0F"/>
+    </linearGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="72" x2="0" y2="426">
+      <stop offset="0" stop-color="#47535A"/>
+      <stop offset="1" stop-color="#262E32"/>
+    </linearGradient>
+    <linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="146">
+      <stop offset="0" stop-color="#FFFAF2"/>
+      <stop offset="1" stop-color="#FFE0B8"/>
+    </linearGradient>
+    <radialGradient id="spill" gradientUnits="userSpaceOnUse" cx="400" cy="150" r="150">
+      <stop offset="0" stop-color="#FF8000" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#FF8000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backlit plate: lower edge, lit surface -->
+  <path fill="#B34E00" d="M32 76 C32 51.7 51.7 32 76 32 L148 32 C172.3 32 192 51.7 192 76 L192 304 C192 312.8 199.2 320 208 320 L304 320 C312.8 320 320 312.8 320 304 L320 76 C320 51.7 339.7 32 364 32 L436 32 C460.3 32 480 51.7 480 76 L480 352 C480 422.7 422.7 480 352 480 L160 480 C89.3 480 32 422.7 32 352Z"/>
+  <path fill="url(#light)" d="M32 76 C32 51.7 51.7 32 76 32 L148 32 C172.3 32 192 51.7 192 76 L192 304 C192 312.8 199.2 320 208 320 L304 320 C312.8 320 320 312.8 320 304 L320 76 C320 51.7 339.7 32 364 32 L436 32 C460.3 32 480 51.7 480 76 L480 344 C480 414.7 422.7 472 352 472 L160 472 C89.3 472 32 414.7 32 344Z"/>
+
+  <!-- U-shaped cap: contact shadow, skirt, bevel, top face -->
+  <path fill="#6B3200" d="M64 80 C64 71.2 71.2 64 80 64 L144 64 C152.8 64 160 71.2 160 80 L160 308 C160 332.3 179.7 352 204 352 L308 352 C332.3 352 352 332.3 352 308 L352 208 C352 199.2 359.2 192 368 192 L432 192 C440.8 192 448 199.2 448 208 L448 352 C448 405 405 448 352 448 L160 448 C107 448 64 405 64 352Z"/>
+  <path fill="url(#skirt)" d="M68 81 C68 73.8 73.8 68 81 68 L143 68 C150.2 68 156 73.8 156 81 L156 308 C156 334.5 177.5 356 204 356 L308 356 C334.5 356 356 334.5 356 308 L356 209 C356 201.8 361.8 196 369 196 L431 196 C438.2 196 444 201.8 444 209 L444 352 C444 402.8 402.8 444 352 444 L160 444 C109.2 444 68 402.8 68 352Z"/>
+  <path fill="#6A7880" d="M76 85 C76 78.4 81.4 73 88 73 L136 73 C142.6 73 148 78.4 148 85 L148 305 C148 335.9 173.1 361 204 361 L308 361 C338.9 361 364 335.9 364 305 L364 213 C364 206.4 369.4 201 376 201 L424 201 C430.6 201 436 206.4 436 213 L436 340 C436 386.4 398.4 424 352 424 L160 424 C113.6 424 76 386.4 76 340Z"/>
+  <path fill="url(#face)" d="M76 88 C76 81.4 81.4 76 88 76 L136 76 C142.6 76 148 81.4 148 88 L148 308 C148 338.9 173.1 364 204 364 L308 364 C338.9 364 364 338.9 364 308 L364 216 C364 209.4 369.4 204 376 204 L424 204 C430.6 204 436 209.4 436 216 L436 340 C436 386.4 398.4 424 352 424 L160 424 C113.6 424 76 386.4 76 340Z"/>
+
+  <!-- Light of the lit key on its neighbour -->
+  <path fill="url(#spill)" d="M356 209 C356 201.8 361.8 196 369 196 L431 196 C438.2 196 444 201.8 444 209 L444 316 L356 316Z"/>
+
+  <!-- The lit 1u key: skirt, top face -->
+  <rect fill="#D96200" x="352" y="64" width="96" height="96" rx="16"/>
+  <rect fill="url(#lit)" x="360" y="70" width="80" height="76" rx="12"/>
+</svg>

@@ -1,0 +1,14 @@
+# Local secrets
+.env
+.env.*
+
+# Rust and Qt
+/target/
+.qmlls.ini
+
+# Vendor material must never be committed
+*.asar
+*.exe
+*.dll
+*.node
+/vendor-extract/

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Unglorious</title>
+  <!-- Grid: 32 units = 1 px at 16 px -->
+  <path fill="currentColor" d="M32 64 C32 46.3 46.3 32 64 32 L160 32 C177.7 32 192 46.3 192 64 L192 296 C192 309.3 202.7 320 216 320 L296 320 C309.3 320 320 309.3 320 296 L320 256 C320 238.3 334.3 224 352 224 L448 224 C465.7 224 480 238.3 480 256 L480 352 C480 422.7 422.7 480 352 480 L160 480 C89.3 480 32 422.7 32 352Z"/>
+  <rect fill="currentColor" x="320" y="32" width="160" height="160" rx="32"/>
+</svg>

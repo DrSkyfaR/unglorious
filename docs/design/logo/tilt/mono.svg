@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="currentColor">
+  <title>Unglorious</title>
+  <!-- halo, open where it passes behind the arm -->
+  <path d="M370 138.1A136 76 18 1 1 270 116.5V158.4A92 32 18 1 0 370 186.6Z"/>
+  <!-- letter: right arm above the halo, then the rest below it -->
+  <path d="M288 205.2V96A32 32 0 0 1 352 96V224.9A76 16 18 0 1 288 205.2Z"/>
+  <path d="M128 96V304A80 80 0 0 0 288 304V286.3A152 92 18 0 0 352 299V304A144 144 0 0 1 64 304V96A32 32 0 0 1 128 96Z"/>
+</svg>
