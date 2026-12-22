@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use unglorious_core::UDEV_RULE;
+use crate::UDEV_RULE;
 
 const RULE: &str = include_str!("../../../packaging/udev/70-unglorious.rules");
 const RELOAD: &str = "sudo udevadm control --reload\n\
@@ -17,7 +17,7 @@ pub struct AccessHelp {
 }
 
 /// `root` is `/` except in tests and in the demo.
-pub(crate) fn help(root: &Path) -> AccessHelp {
+pub fn help(root: &Path) -> AccessHelp {
     let directories = [
         "etc/udev/rules.d",
         "usr/local/lib/udev/rules.d",

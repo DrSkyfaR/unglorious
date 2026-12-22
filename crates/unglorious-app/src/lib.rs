@@ -10,7 +10,6 @@
 //!
 //! Texts are English. The interface translates them, or matches on the types.
 
-mod access;
 mod app;
 pub mod catalog;
 mod changes;
@@ -28,7 +27,6 @@ mod plan;
 pub mod preferences;
 mod value;
 
-pub use access::AccessHelp;
 pub use app::{App, Notice, Refused};
 pub use changes::{Change, Changes, SlotChanges};
 pub use device::{Connected, Phase, Progress, ReadBack, State, Status};
@@ -39,4 +37,5 @@ pub use failure::Failure;
 pub use known::{Board, Field, Known, Origin, Source};
 pub use local::Local;
 pub use plan::{Assumed, Plan, Refusal};
+pub use unglorious_core::access::AccessHelp;
 pub use value::{Group, Part, Target, Value};

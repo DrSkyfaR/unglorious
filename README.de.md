@@ -39,6 +39,14 @@ Was auf echter Hardware ausprobiert wurde, steht in [hardware-tests.md](docs/pro
 
 ### Arch Linux und verwandte Systeme
 
+Das fertige Programm liegt im AUR als [unglorious-bin](https://aur.archlinux.org/packages/unglorious-bin):
+
+```sh
+paru -S unglorious-bin    # oder: yay -S unglorious-bin
+```
+
+Wenn du stattdessen den neuesten Stand selbst bauen möchtest:
+
 ```sh
 git clone https://forgejo.skyfar.de/LevelXStudios/unglorious.git
 cd unglorious/packaging/arch

@@ -3,7 +3,7 @@ use std::path::Path;
 use gmmk_proto::{
     Action, Effect, Firmware, Frame, Keymap, Layout, Lighting, Slot, Zones, lighting::ColourChoice,
 };
-use unglorious_core::{APP_NAME, Access, Found, Settings, UDEV_RULE, report};
+use unglorious_core::{APP_NAME, Access, Found, Settings, access, report};
 
 macro_rules! line {
     ($out:ident, $($arg:tt)*) => {
@@ -12,10 +12,20 @@ macro_rules! line {
 }
 
 pub fn denied_hint() -> String {
+    denied_hint_in(Path::new("/"))
+}
+
+fn denied_hint_in(root: &Path) -> String {
+    let help = access::help(root);
+    let what = if help.rule_installed {
+        "The udev rule is installed, but not in use yet. Unplug the keyboard and plug it in \
+         again, or run:"
+    } else {
+        "Install the udev rule once:"
+    };
     format!(
-        "No permission to configure the keyboard. Install the udev rule once and replug it:\n  \
-         sudo install -m644 packaging/udev/{UDEV_RULE} /etc/udev/rules.d/\n  \
-         sudo udevadm control --reload"
+        "No permission to configure the keyboard. {what}\n\n{}",
+        help.command
     )
 }
 
@@ -285,6 +295,22 @@ pub fn dump(report: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_access_is_explained_without_the_source_code() {
+        let root = std::env::temp_dir().join(format!("unglorious-hint-{}", std::process::id()));
+        let missing = denied_hint_in(&root);
+        assert!(missing.contains("tee /etc/udev/rules.d/"));
+        assert!(!missing.contains("packaging/"));
+
+        let rules = root.join("usr/lib/udev/rules.d");
+        std::fs::create_dir_all(&rules).unwrap();
+        std::fs::write(rules.join(unglorious_core::UDEV_RULE), "").unwrap();
+        let installed = denied_hint_in(&root);
+        std::fs::remove_dir_all(&root).unwrap();
+        assert!(installed.contains("plug it in again"));
+        assert!(!installed.contains("tee"));
+    }
 
     #[test]
     fn other_devices_are_offered_if_none_was_found() {

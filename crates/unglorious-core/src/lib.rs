@@ -3,6 +3,7 @@
 //! [`Settings`] holds what was last written, or read on request. Everything that
 //! is not known is `None` and never guessed silently.
 
+pub mod access;
 pub mod backup;
 mod keyboard;
 mod reader;

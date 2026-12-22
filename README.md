@@ -38,6 +38,14 @@ What was tried on real hardware is listed in [hardware-tests.md](docs/protocol/h
 
 ### Arch Linux and derivatives
 
+The finished program is in the AUR as [unglorious-bin](https://aur.archlinux.org/packages/unglorious-bin):
+
+```sh
+paru -S unglorious-bin    # or: yay -S unglorious-bin
+```
+
+To build the newest state yourself instead:
+
 ```sh
 git clone https://forgejo.skyfar.de/LevelXStudios/unglorious.git
 cd unglorious/packaging/arch
