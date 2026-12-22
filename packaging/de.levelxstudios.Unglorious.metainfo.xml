@@ -30,7 +30,7 @@
     <p xml:lang="de">Dies ist freie Software von Freiwilligen. Sie wird nicht von Glorious hergestellt oder unterstützt.</p>
   </description>
   <url type="homepage">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
-  <url type="bugtracker">https://forgejo.skyfar.de/LevelXStudios/unglorious/issues</url>
+  <url type="bugtracker">https://github.com/DrSkyfaR/unglorious/issues</url>
   <url type="vcs-browser">https://forgejo.skyfar.de/LevelXStudios/unglorious</url>
   <launchable type="desktop-id">de.levelxstudios.Unglorious.desktop</launchable>
   <icon type="stock">de.levelxstudios.Unglorious</icon>

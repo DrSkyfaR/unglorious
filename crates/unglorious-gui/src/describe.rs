@@ -36,6 +36,7 @@ pub fn options(args: &Args) -> Map {
         "width" => args.size.map(|size| size.0),
         "height" => args.size.map(|size| size.1),
         "version" => env!("CARGO_PKG_VERSION"),
+        "reports" => unglorious_core::report::ADDRESS,
     }
 }
 

@@ -105,9 +105,12 @@ unglorious unbind capslock
 
 Öffne in der App **Gerät → Bericht erstellen** oder starte `unglorious report`. Dabei entsteht eine Textdatei
 über das Gerät und dein System. Gesendet wird nichts. Lies sie durch und häng sie dann an ein neues
-[Issue](https://forgejo.skyfar.de/LevelXStudios/unglorious/issues).
+[Issue auf GitHub](https://github.com/DrSkyfaR/unglorious/issues).
 
 ## Entwicklung
+
+Entwickelt wird Unglorious auf [Forgejo](https://forgejo.skyfar.de/LevelXStudios/unglorious). Das Repository auf
+[GitHub](https://github.com/DrSkyfaR/unglorious) ist eine Kopie davon und der Ort für Berichte und Fragen.
 
 | Ordner | Inhalt |
 |---|---|

@@ -20,7 +20,7 @@ Sheet {
             elide: Text.ElideNone
             quiet: true
             lineHeight: 1.15
-            text: qsTr("Unglorious sends nothing by itself. This is the complete content: no serial numbers, no names, no key presses, no macros.")
+            text: qsTr("Unglorious sends nothing by itself. This is the complete content: no serial numbers, no names, no key presses, no macros. Read it, copy it and paste it into a new issue on GitHub.")
         }
         Field {
             id: note
@@ -69,6 +69,11 @@ Sheet {
             text: copied.running ? qsTr("Copied") : qsTr("Copy the text")
             onClicked: { Desktop.copy(sheet.report); copied.restart(); }
             Timer { id: copied; interval: 2000 }
+        },
+        Push {
+            text: qsTr("Open GitHub")
+            Accessible.description: Store.options.reports
+            onClicked: Qt.openUrlExternally(Store.options.reports + "/new")
         },
         Push {
             text: qsTr("Save the report")

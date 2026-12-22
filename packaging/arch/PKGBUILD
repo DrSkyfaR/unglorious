@@ -1,6 +1,6 @@
 # Maintainer: SkyfaR <forgejo@skyfar.de>
 pkgname=unglorious-git
-pkgver=0.1.0.r1.g0000000
+pkgver=0.1.0.r2.g7d9d638
 pkgrel=1
 pkgdesc='Settings for the GMMK PRO keyboard: lighting, keys, macros and profiles'
 arch=(x86_64)
@@ -31,7 +31,10 @@ prepare() {
 # The same for build() and check(), or everything is built twice.
 _environment() {
     export CARGO_TARGET_DIR=target
+    # Keeps folders of the person who builds it out of the programs.
+    export CXXFLAGS="$CXXFLAGS -ffile-prefix-map=$srcdir=/build"
     export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$srcdir=/build"
+    RUSTFLAGS+=" --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 }
 
 build() {

@@ -19,8 +19,9 @@ use crate::{Error, UDEV_RULE, store};
 /// Raise this when the meaning of a line changes.
 pub const FORMAT_VERSION: u32 = 1;
 pub const DEFAULT_FILE: &str = "unglorious-report.txt";
-/// Where reports go.
-pub const ADDRESS: &str = "https://forgejo.skyfar.de/LevelXStudios/unglorious/issues";
+/// Where reports go. Everybody can get an account there, which the server the
+/// project is developed on does not offer.
+pub const ADDRESS: &str = "https://github.com/DrSkyfaR/unglorious/issues";
 
 /// Shown to the user together with every report.
 pub const CONTENTS: &str = "\

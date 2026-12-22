@@ -969,8 +969,8 @@
         <translation>Bericht für die Entwicklung</translation>
     </message>
     <message>
-        <source>Unglorious sends nothing by itself. This is the complete content: no serial numbers, no names, no key presses, no macros.</source>
-        <translation>Unglorious sendet nichts von selbst. Das hier ist der vollständige Inhalt: keine Seriennummern, keine Namen, keine Tastendrücke, keine Makros.</translation>
+        <source>Unglorious sends nothing by itself. This is the complete content: no serial numbers, no names, no key presses, no macros. Read it, copy it and paste it into a new issue on GitHub.</source>
+        <translation>Unglorious sendet nichts von selbst. Das hier ist der vollständige Inhalt: keine Seriennummern, keine Namen, keine Tastendrücke, keine Makros. Lies ihn durch, kopiere ihn und füge ihn auf GitHub in ein neues Issue ein.</translation>
     </message>
     <message>
         <source>What does not work?</source>
@@ -995,6 +995,10 @@
     <message>
         <source>Copy the text</source>
         <translation>Text kopieren</translation>
+    </message>
+    <message>
+        <source>Open GitHub</source>
+        <translation>GitHub öffnen</translation>
     </message>
     <message>
         <source>Save the report</source>
