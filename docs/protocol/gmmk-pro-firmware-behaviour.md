@@ -1,6 +1,7 @@
 # GMMK PRO ISO: what the firmware does with our frames
 
-Result of a static analysis of two vendor application images. Nothing here was tried on hardware.
+Result of a static analysis of two vendor application images. What has been tried on a keyboard since then is
+in [hardware-tests.md](hardware-tests.md).
 Frame layouts are in [gmmk-pro-gmmk2.md](gmmk-pro-gmmk2.md) and
 [gmmk-pro-gmmk2-keymap.md](gmmk-pro-gmmk2-keymap.md); this file says what the keyboard does with them.
 
@@ -20,7 +21,7 @@ available. Behaviour that is equal in 0009 and 0017 is the best evidence for 000
 
 ## 0. Short version
 
-1. 0009 and 0017 **can be read back** (`0x81`-`0x88`), without writing flash. 0007 is untested.
+1. 0009 and 0017 **can be read back** (`0x81`-`0x88`), without writing flash. 0007 can too, as tested.
 2. Every write command erases a flash sector at once. There is no wear levelling and no "unchanged" check.
 3. Every accepted frame is acknowledged by an input report `04 F8 <cmd> AA`.
 4. The polling rate setting **does nothing**. Off 9 of that frame turns on a report for every key press.
@@ -204,7 +205,7 @@ RAM and then saves sector 5, which can change the Caps indicator byte but erases
 - Live at once: only the Caps indicator, in 0017 also zones and latency. Effect, **brightness**, Win lock and
   overlay are stored at once but show only after the next `0x01`.
 - 0009 ignores off 9 and 10 and stores its current values instead. There the latency can only be
-  changed on the keyboard (Fn + D). INFERRED: 0007 is the same. Read `0x87` after a change to find out.
+  changed on the keyboard (Fn + D). 0007 ignores the latency too, as tested.
 - The live values change also when the frame names a slot that is not active.
 - Win lock is applied to normal keys and combinations. Macros use another path without it.
 
@@ -379,7 +380,7 @@ the request with the marker still in place. Byte 0 is 0 in both cases.
 
 ## 12. Open points
 
-- Everything about 0007 itself.
+- 0007 beyond what [hardware-tests.md](hardware-tests.md) shows.
 - Left and right half of the side light indices.
 - Real erase time of the chip, and with it the shortest safe wait between frames.
 - Type of the external flash chip and its rated cycles.
@@ -415,6 +416,6 @@ Corrected or added in this pass:
 - Which `0x07` values are live at once, and that sector 5 is not repaired after a power loss.
 - 0017 adds right-hand modifiers to combinations on layer 3.
 
-Not verified: everything about 0007, all timing on the real chip, and everything marked INFERRED or UNKNOWN.
-[hardware-tests.md](hardware-tests.md) shows only that 0007 accepts `0x01`, `0x02`, `0x06` and `0x07` and draws
-per-key colours over an effect, which fits this file.
+Not verified in this pass: everything about 0007, all timing on the real chip, and everything marked INFERRED or
+UNKNOWN. Later tests with 0007 are in [hardware-tests.md](hardware-tests.md): `0x01` to `0x07` and
+reading with `0x81` to `0x88` work there, which fits this file.

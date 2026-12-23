@@ -344,7 +344,7 @@ and compare offsets 8 and 9.
 
 **Settled for the PRO ISO, firmware 0009 and 0017:** `0x81` returns the active profile and layer at offsets 8 and 9;
 offsets 2 and 3 only repeat the request. Always send a valid slot there, not zero, because `0x02` uses it
-afterwards (FW section 2). Whether 0007 answers is UNKNOWN.
+afterwards (FW section 2). 0007 answers too ([hardware-tests.md](hardware-tests.md)).
 
 ## 14. Dangerous operations
 
@@ -397,9 +397,8 @@ sent too, with only their header set, then the commit:
 
 ## 16. Open questions for hardware tests
 
-1. Does firmware **0007** answer `0x81`-`0x88` like 0009 and 0017? Test plan: FW section 11.
-2. Minimum safe delay between frames (depends on the flash chip).
-3. Physical position of each side-light index.
+1. Minimum safe delay between frames (depends on the flash chip).
+2. Physical position of each side-light index.
 
 Settled for the PRO ISO by reading firmware 0009 and 0017, see FW: which frames write flash (section 3), macro IDs and
 scope (section 7), encoder press on index 14 (section 5), mouse actions and combined masks (section 6).

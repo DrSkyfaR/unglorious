@@ -168,7 +168,8 @@ cargo test --workspace
 cargo clippy --workspace --all-targets
 ```
 
-Die Tests benutzen eine simulierte Tastatur und öffnen nie eine echte.
+Die Tests benutzen eine simulierte Tastatur und öffnen nie eine echte. Stand des Projekts, Ablauf einer neuen
+Version und offene Punkte stehen in den [Entwicklungsnotizen](docs/development.md) (englisch).
 
 ## Lizenz
 

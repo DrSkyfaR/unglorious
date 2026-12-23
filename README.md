@@ -163,7 +163,8 @@ cargo test --workspace
 cargo clippy --workspace --all-targets
 ```
 
-The tests use a simulated keyboard and never open a real one.
+The tests use a simulated keyboard and never open a real one. The [development notes](docs/development.md) describe
+the state of the project, how to make a release, and open points.
 
 ## Licence
 
