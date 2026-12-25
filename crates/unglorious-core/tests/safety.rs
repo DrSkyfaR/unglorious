@@ -4,7 +4,14 @@
 use std::{io, time::Duration};
 
 use gmmk_proto::{Firmware, Frame, Layout, ReadRequest, Slot};
-use unglorious_core::{Keyboard, Readable, Scope, Settings, Transport, remember, sequence};
+use hidraw_io::Node;
+use unglorious_core::{
+    Keyboard, Readable, Scope, Settings, Transport,
+    backup::{self, Saved},
+    remember,
+    restore::plan,
+    sequence,
+};
 
 const ISO: Layout = Layout::Iso;
 
@@ -168,6 +175,57 @@ fn invented_answers_never_lead_to_a_dangerous_frame() {
     // effect cannot be read, so there is never enough for the last sequence.
     assert!(built[..3].iter().all(|count| *count > 20), "{built:?}");
     assert_eq!(built[3], 0);
+}
+
+#[test]
+fn invented_backups_never_lead_to_a_dangerous_frame() {
+    let node = Node {
+        path: "/nonexistent/hidraw".into(),
+        vendor_id: 0x320F,
+        product_id: 0x5046,
+        name: "test".into(),
+        version: Some(7),
+        port: "1".into(),
+        collections: Vec::new(),
+    };
+    let read = |seed: u64, scope| {
+        let mut keyboard = Keyboard::new(Liar {
+            random: Random(0x9E37_79B9_7F4A_7C15_u64.wrapping_mul(seed)),
+            request: [0; 256],
+            requests: Vec::new(),
+        });
+        keyboard.read(scope, |_, _| {}).unwrap()
+    };
+    let frames_of = |seed: u64| {
+        let mut document = backup::document(&read(seed, Scope::Backup), &node, ISO);
+        // The active slot of invented answers fits together only by chance.
+        let table = document["raw"][1]["answer"].as_str().unwrap().to_owned();
+        let record = 2 * (8 + 16 * 5);
+        let fitting = format!("{}070001{}", &table[..record + 4], &table[record + 10..]);
+        let fitting = format!("{}00{}", &fitting[..316], &fitting[318..]);
+        document["raw"][1]["answer"] = fitting.into();
+        let saved = Saved::parse(&document).unwrap();
+        let live = read(seed + 1000, Scope::Everything);
+        let mut built = 0;
+        for (version, highest) in [(7, 0x57), (0x17, 0x67)] {
+            let firmware = Firmware::new(0x5046, Some(version));
+            for live in [None, Some(&live)] {
+                let plan = plan(&saved, live, ISO, firmware);
+                built += plan.frames.len();
+                plan.frames.iter().for_each(|frame| check(frame, highest));
+            }
+        }
+        built
+    };
+    // Reading takes long, so the seeds are shared out.
+    let built: usize = std::thread::scope(|scope| {
+        let part = |first| (first..200).step_by(4).map(frames_of).sum::<usize>();
+        let parts: Vec<_> = (1..5)
+            .map(|first| scope.spawn(move || part(first)))
+            .collect();
+        parts.into_iter().map(|part| part.join().unwrap()).sum()
+    });
+    assert!(built > 5000, "{built}");
 }
 
 #[test]

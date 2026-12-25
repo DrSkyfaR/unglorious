@@ -47,8 +47,20 @@ pub enum Command {
     /// Save everything the keyboard tells about itself to a new file
     ///
     /// The file also holds all macros, so keep it private if you type passwords with
-    /// them. There is no command to restore it yet.
+    /// them. `restore` writes it back.
     Backup { file: PathBuf },
+    /// Write a backup back to the keyboard
+    ///
+    /// Reads the keyboard first, shows what is different and asks before it writes only
+    /// that. Always covers all profiles and layers. Colour and speed of the effects are
+    /// not part of a backup and stay as they are. With --dry-run the keyboard is not read,
+    /// so all packets are shown.
+    Restore {
+        file: PathBuf,
+        /// Write without asking
+        #[arg(long, short)]
+        yes: bool,
+    },
     /// List all lighting effects
     Effects,
     /// List the key names of the keyboard

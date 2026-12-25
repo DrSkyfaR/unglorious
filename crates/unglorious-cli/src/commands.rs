@@ -9,14 +9,16 @@ use gmmk_proto::{
 };
 use hidraw_io::HidDevice;
 use unglorious_core::{
-    Access, Error, Found, Keyboard, Scope, Settings, Store, find,
+    Access, Error, Found, Keyboard, Scope, Settings, Store,
+    backup::Saved,
+    find,
     report::{self, Request, System},
     sequence,
 };
 
 use crate::{
     args::{Args, Colour, Command, Paint},
-    output, read,
+    output, read, restore,
 };
 
 pub fn run(args: Args) -> Result<(), Error> {
@@ -41,6 +43,18 @@ pub fn run(args: Args) -> Result<(), Error> {
         // The requests are always the same, so no keyboard is needed to show them.
         Command::Read { all, .. } if args.dry_run => print(&read::requests(read::scope(all))),
         Command::Backup { .. } if args.dry_run => print(&read::requests(Scope::Backup)),
+        Command::Restore { ref file, yes } => {
+            if args.profile.is_some() || args.layer.is_some() {
+                return Err(Error::Unknown(
+                    "A backup is always restored for all profiles and layers. Leave out \
+                     --profile and --layer."
+                        .into(),
+                ));
+            }
+            // A wrong file is noticed before any keyboard is looked for.
+            let saved = Saved::load(file)?;
+            restore::run(&Session::open(args)?, &saved, yes)
+        }
         _ => Session::open(args)?.run(),
     }
 }
@@ -86,7 +100,7 @@ pub struct Session {
     pub args: Args,
     pub keyboard: Found,
     pub layout: Layout,
-    firmware: Firmware,
+    pub firmware: Firmware,
     pub store: Store,
     pub settings: Settings,
 }
@@ -138,7 +152,11 @@ impl Session {
     fn run(mut self) -> Result<(), Error> {
         let slot = self.slot()?;
         let frames = match &self.args.command {
-            Command::List | Command::Effects | Command::Actions | Command::Report { .. } => {
+            Command::List
+            | Command::Effects
+            | Command::Actions
+            | Command::Report { .. }
+            | Command::Restore { .. } => {
                 unreachable!("handled in run")
             }
             Command::Status => {

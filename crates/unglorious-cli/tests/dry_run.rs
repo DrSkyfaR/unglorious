@@ -47,3 +47,23 @@ fn the_polling_rate_is_gone() {
             .success()
     );
 }
+
+#[test]
+fn restore_checks_the_file_before_it_looks_for_a_keyboard() {
+    let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR"));
+    let file = folder.join("not-a-backup.json");
+    std::fs::write(&file, "{}").unwrap();
+    let missing = folder.join("missing-backup.json");
+    for (arguments, reason) in [
+        (vec!["restore", file.to_str().unwrap()], "not a backup"),
+        (vec!["restore", missing.to_str().unwrap()], "missing-backup"),
+        (vec!["-p", "2", "restore", "any.json"], "all profiles"),
+    ] {
+        let output = unglorious(&arguments);
+        let error = String::from_utf8(output.stderr).unwrap();
+        assert!(
+            !output.status.success() && error.contains(reason),
+            "{error}"
+        );
+    }
+}

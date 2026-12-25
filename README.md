@@ -118,6 +118,7 @@ In a terminal:
 unglorious list                       # is the keyboard found, is access allowed?
 unglorious read --all --remember      # start with what the keyboard has stored
 unglorious backup keyboard.json       # save everything it tells about itself
+unglorious restore keyboard.json      # write back what is different, after a question
 unglorious light wave-1 -c FF8000 -b 80
 unglorious paint 0000FF w a s d
 unglorious bind capslock ctrl
@@ -134,7 +135,8 @@ unglorious unbind capslock
   backups.
 - The keyboard does not tell the colour and speed of its effects. Unglorious remembers what it has written.
 - On firmware before 0017 the input latency can only be changed on the keyboard, with Fn + D.
-- A backup cannot be written back with one command yet.
+- A restored backup leaves the colour and speed of the effects as they are. `restore` has only been tested with
+  a simulated keyboard so far.
 - Unglorious does not update firmware.
 
 ## Your keyboard does not work?

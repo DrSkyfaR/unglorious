@@ -94,6 +94,11 @@ pub fn backup(session: &Session, file: &Path) -> Result<(), Error> {
     let snapshot = fetch(session, Scope::Backup)?;
     let document = backup::document(&snapshot, &session.keyboard.node, session.layout);
     backup::save(&document, file)?;
+    let contradictions = snapshot.contradictions();
+    if !contradictions.is_empty() {
+        eprint!("{}", contradiction_text(&contradictions));
+        eprintln!("`restore` does not accept this backup. Make another one after that.\n");
+    }
     print(&format!(
         "Backup written to {}, {} answers of the keyboard.\n\
          It holds all key functions and macros, so keep it private. Colour and speed of the \

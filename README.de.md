@@ -123,6 +123,7 @@ Im Terminal:
 unglorious list                       # Wird die Tastatur gefunden, ist der Zugriff erlaubt?
 unglorious read --all --remember      # mit dem beginnen, was die Tastatur gespeichert hat
 unglorious backup tastatur.json       # alles sichern, was sie über sich verrät
+unglorious restore tastatur.json      # nach Rückfrage zurückschreiben, was anders ist
 unglorious light wave-1 -c FF8000 -b 80
 unglorious paint 0000FF w a s d
 unglorious bind capslock ctrl
@@ -139,7 +140,8 @@ unglorious unbind capslock
   und in Sicherungen.
 - Farbe und Tempo der Effekte verrät die Tastatur nicht. Unglorious merkt sich, was es geschrieben hat.
 - Bei Firmware vor 0017 lässt sich die Eingabelatenz nur an der Tastatur ändern, mit Fn + D.
-- Eine Sicherung lässt sich noch nicht mit einem Befehl zurückschreiben.
+- Beim Zurückschreiben einer Sicherung bleiben Farbe und Tempo der Effekte, wie sie sind. `restore` wurde bisher
+  nur mit einer simulierten Tastatur getestet.
 - Unglorious aktualisiert keine Firmware.
 
 ## Deine Tastatur funktioniert nicht?

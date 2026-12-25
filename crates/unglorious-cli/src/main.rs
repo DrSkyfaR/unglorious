@@ -4,6 +4,7 @@ mod args;
 mod commands;
 mod output;
 mod read;
+mod restore;
 
 use clap::Parser;
 

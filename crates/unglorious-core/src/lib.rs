@@ -9,6 +9,7 @@ mod keyboard;
 mod reader;
 mod remember;
 pub mod report;
+pub mod restore;
 pub mod sequence;
 mod settings;
 #[cfg(feature = "simulator")]

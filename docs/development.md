@@ -80,13 +80,13 @@ Not tested on hardware yet:
 
 - mouse functions other than "back" on a key
 - multicolour with effects other than Wave 1
+- `restore` with a real keyboard; so far it has only run on the simulated one
 - pulling out the cable while writing, and the offer to write again after it
 - the GMMK PRO ANSI, the newer revision, and firmware other than 0007
 - the `.deb` and `.rpm` packages with a real keyboard
 
 Ideas for later versions:
 
-- write a backup back to the keyboard
 - function search: "umsch" also finds functions by the name of their group
 - package sources for Debian, Ubuntu and Fedora, so that updates arrive by themselves
 - more devices, starting with [GMMK 2 and the Numpad](protocol/gmmk-pro-gmmk2.md), which share the protocol
