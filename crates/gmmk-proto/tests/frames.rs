@@ -187,25 +187,60 @@ fn fn_keeps_its_function_and_the_knob_does_not() {
     );
 }
 
+/// Written out from section 8 of `gmmk-pro-gmmk2-keymap.md`, not taken from the tables of the code.
+const ACTION_CODES: &[(&str, u8, u8)] = &[
+    ("disabled", 1, 0),
+    ("a", 1, 0x04),
+    ("altgr", 2, 0xE6),
+    ("media:player", 3, 0),
+    ("media:play-pause", 3, 1),
+    ("media:mute", 3, 2),
+    ("media:volume-up", 3, 3),
+    ("media:volume-down", 3, 4),
+    ("media:stop", 3, 5),
+    ("media:previous", 3, 6),
+    ("media:next", 3, 7),
+    ("media:browser-home", 3, 8),
+    ("media:browser-refresh", 3, 9),
+    ("media:browser-stop", 3, 10),
+    ("media:browser-back", 3, 11),
+    ("media:browser-forward", 3, 12),
+    ("media:bookmarks", 3, 13),
+    ("media:browser-search", 3, 14),
+    ("media:computer", 3, 15),
+    ("media:calculator", 3, 16),
+    ("media:mail", 3, 17),
+    ("macro:3", 5, 3),
+    ("launch", 7, 0),
+    ("board:profile-next", 8, 1),
+    ("board:profile-previous", 8, 2),
+    ("board:layer-next", 8, 3),
+    ("board:layer-previous", 8, 4),
+    ("mouse:left", 9, 1),
+    ("mouse:right", 9, 2),
+    ("mouse:middle", 9, 3),
+    ("mouse:back", 9, 4),
+    ("mouse:forward", 9, 5),
+    ("mouse:scroll-up", 9, 6),
+    ("mouse:scroll-down", 9, 7),
+    ("ctrl+shift+t", 0xE3, 0x17),
+    ("meta+alt+shift+ctrl+a", 0xEF, 0x04),
+];
+
 #[test]
-fn board_media_and_combined_actions_have_the_codes_of_the_firmware() {
+fn actions_have_the_codes_of_the_firmware() {
     let caps = Layout::Iso.key("capslock").unwrap();
-    for (text, kind, value) in [
-        ("board:profile-next", 8, 1),
-        ("board:profile-previous", 8, 2),
-        ("board:layer-next", 8, 3),
-        ("board:layer-previous", 8, 4),
-        ("media:browser-stop", 3, 10),
-        ("media:bookmarks", 3, 13),
-        ("ctrl+shift+t", 0xE3, 0x17),
-        ("meta+alt+shift+ctrl+a", 0xEF, 0x04),
-    ] {
+    for &(text, kind, value) in ACTION_CODES {
         let action: Action = text.parse().unwrap();
         let mut map = Keymap::factory(Layout::Iso);
         map.assign(caps, action, old()).unwrap();
         let bytes = *map.frame(slot()).as_bytes();
         assert_eq!((bytes[68], bytes[188]), (kind, value), "{text}");
         assert_eq!(Action::from_wire(kind, value), Some(action), "{text}");
+    }
+    for name in Action::named() {
+        let listed = ACTION_CODES.iter().any(|(text, ..)| *text == name);
+        assert!(listed, "{name} has no expected code");
     }
 }
 
