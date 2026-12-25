@@ -29,3 +29,7 @@ Results on real keyboards. Everything not listed here is known from static analy
 | 2026-12-25 | `bind capslock ctrl+shift+t` in slot 1/1 | works; two modifiers in one combination reach the browser, neither stays pressed |
 | 2026-12-25 | `bind f8 mouse:back` in slot 1/1 | works; the browser goes back one page |
 | 2026-12-25 | `unbind encoder capslock f8` | works; a new backup has the same answers as the one from before |
+| 2026-12-25 | `light -c multi` with Wave 1 active in slot 1/1 | works; the wave runs in several colours, also on the side lights; the key colours stay on top, brightness and speed look the same; the read-back is unchanged, because the keyboard does not return the colour |
+| 2026-12-25 | macro on F9 set to "While held" (`0x0000`) in the app | works; repeats while F9 is held and ends after the release. Not noted: whether the running pass is finished |
+| 2026-12-25 | the same macro set to "Until pressed again" (`0xFFFF`) | works; one short press starts it, a second one stops it. So the table of the vendor application is the wrong way round on 0007 too |
+| 2026-12-25 | the same macro set back to "Once" | a new backup has the same answers as the one from before all tests of this day |

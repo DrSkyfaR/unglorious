@@ -295,6 +295,7 @@ Step function 17@0800D57C, 09@0800CEE8 (area); start and stop 17@08012030, 09@08
 | **`0xFFFF`** | **repeat until a macro key is pressed again** |
 
   The vendor application sends `0xFFFF` for "while holding" and `0` for "toggle", which is the reverse.
+  A keyboard with 0007 behaves like the table above ([test](hardware-tests.md)).
 - Release with mode `0x0000`: 0009 stops at once, 0017 finishes the running pass.
 - 10 ms between passes. Pressing any macro key while one runs stops it and starts nothing. Exception: in
   mode `0x0000` (0009: while it runs, 0017: after the release) a second press restarts the *old* macro.
