@@ -16,3 +16,7 @@
 # Arch package builds
 /packaging/arch/*
 !/packaging/arch/PKGBUILD
+
+# Local secrets
+.env.local
+.env.*.local
