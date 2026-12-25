@@ -25,3 +25,7 @@ Results on real keyboards. Everything not listed here is known from static analy
 | 2026-12-25 | `bind capslock ctrl+c` in slot 1/1 | works; copies the selected text, Ctrl does not stay pressed, no upper case lock; the read-back shows only this key changed |
 | 2026-12-25 | `bind capslock media:play-pause` in slot 1/1 | works; pauses and goes on; the read-back shows only this key changed |
 | 2026-12-25 | `unbind capslock` after both | works; a new backup has the same answers as the one from before |
+| 2026-12-25 | `bind encoder media:play-pause` in slot 1/1 | works; pressing the knob pauses and goes on, turning it still changes the volume |
+| 2026-12-25 | `bind capslock ctrl+shift+t` in slot 1/1 | works; two modifiers in one combination reach the browser, neither stays pressed |
+| 2026-12-25 | `bind f8 mouse:back` in slot 1/1 | works; the browser goes back one page |
+| 2026-12-25 | `unbind encoder capslock f8` | works; a new backup has the same answers as the one from before |
