@@ -1,9 +1,11 @@
-//! Keeps the settings of each keyboard as a JSON file.
+//! Keeps the settings of each keyboard as a JSON file. Only the user can read it:
+//! macros can hold passwords.
 
 use std::{
     env,
-    fs::{self, File, TryLockError},
+    fs::{self, File, Permissions, TryLockError},
     io::{self, Write},
+    os::unix::fs::{OpenOptionsExt, PermissionsExt},
     path::{Path, PathBuf},
     sync::atomic::{AtomicU32, Ordering},
     thread,
@@ -17,6 +19,8 @@ use crate::{Error, Settings};
 /// A write of all nine slots with its checks takes less.
 const LOCK_WAIT: Duration = Duration::from_secs(90);
 const LOCK_POLL: Duration = Duration::from_millis(50);
+/// Mode of all files with settings.
+const ONLY_USER: u32 = 0o600;
 
 /// Where settings are kept: `$XDG_DATA_HOME/unglorious` or
 /// `~/.local/share/unglorious`.
@@ -88,11 +92,17 @@ impl Store {
         loop {
             match lock.try_lock() {
                 Ok(()) => {
-                    return Ok(Self {
+                    let store = Self {
                         path,
                         _lock: lock,
                         prepared: AtomicU32::new(0),
-                    });
+                    };
+                    // Versions up to 0.1 let everybody read them. A file that is
+                    // missing, or that cannot be changed, is no reason to stop.
+                    for path in [&store.path, &store.note()] {
+                        let _ = fs::set_permissions(path, Permissions::from_mode(ONLY_USER));
+                    }
+                    return Ok(store);
                 }
                 Err(TryLockError::Error(source)) => return Err(failed(source)),
                 Err(TryLockError::WouldBlock) if !wait() => return Err(Error::Busy),
@@ -122,7 +132,11 @@ impl Store {
             path,
         };
         let write = || {
-            let mut file = File::create(&pending.temporary)?;
+            let mut options = File::options();
+            let options = options.write(true).create(true).truncate(true);
+            let mut file = options.mode(ONLY_USER).open(&pending.temporary)?;
+            // One that a crash left behind keeps its old mode.
+            file.set_permissions(Permissions::from_mode(ONLY_USER))?;
             file.write_all(&serde_json::to_vec_pretty(content)?)?;
             file.sync_all()
         };

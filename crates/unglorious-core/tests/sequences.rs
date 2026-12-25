@@ -332,3 +332,31 @@ fn settings_survive_storage() {
     }
     std::fs::remove_dir_all(directory).unwrap();
 }
+
+#[test]
+fn only_the_user_can_read_stored_settings() {
+    use std::{fs, os::unix::fs::PermissionsExt};
+    let name = format!("unglorious-mode-{}", std::process::id());
+    let directory = std::env::temp_dir().join(name);
+    fs::create_dir_all(&directory).unwrap();
+    let settings = directory.join("320f-5046.json");
+    let note = directory.join("320f-5046.unfinished.json");
+    let left_behind = directory.join("320f-5046.0.tmp");
+    let mode = |path| fs::metadata(path).unwrap().permissions().mode() & 0o777;
+
+    // As earlier versions wrote them.
+    for path in [&settings, &note, &left_behind] {
+        fs::write(path, "{}").unwrap();
+        fs::set_permissions(path, fs::Permissions::from_mode(0o644)).unwrap();
+    }
+    let store = Store::open_in(directory.clone(), 0x5046).unwrap();
+    assert_eq!((mode(&settings), mode(&note)), (0o600, 0o600));
+
+    let pending = store.prepare(&lit()).unwrap();
+    assert_eq!(mode(&left_behind), 0o600);
+    pending.commit().unwrap();
+    store.begin(&lit()).unwrap();
+    assert_eq!((mode(&settings), mode(&note)), (0o600, 0o600));
+    assert_eq!(store.load().unwrap(), lit());
+    fs::remove_dir_all(directory).unwrap();
+}
