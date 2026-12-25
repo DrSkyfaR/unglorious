@@ -22,3 +22,6 @@ Results on real keyboards. Everything not listed here is known from static analy
 | 2026-12-22 | first start of `unglorious-gui` on the real keyboard | reads only; a backup after it equals the one from before |
 | 2026-12-22 | brightness 40 % to 80 % in the app, slot 1/1: `0x07`, then `0x01`, without `0x02` | works; one byte differs in the whole read-back (brightness 8 to 16 in the `0x87` record); the look was checked by eye |
 | 2026-12-22 | macro `hallo` (10 events, 50 ms, once) on F9 in slot 1/1 from the app: `0x04`, `0x05`, `0x03`, `0x01` | works; played correctly on the keyboard; the read-back shows only F9, the repeat modes of slot 1/1 and macro 1 changed, all events as sent |
+| 2026-12-25 | `bind capslock ctrl+c` in slot 1/1 | works; copies the selected text, Ctrl does not stay pressed, no upper case lock; the read-back shows only this key changed |
+| 2026-12-25 | `bind capslock media:play-pause` in slot 1/1 | works; pauses and goes on; the read-back shows only this key changed |
+| 2026-12-25 | `unbind capslock` after both | works; a new backup has the same answers as the one from before |

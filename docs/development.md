@@ -78,7 +78,7 @@ The version list of the AUR can show the old number for a few minutes.
 
 Not tested on hardware yet:
 
-- key combinations and multimedia keys as a new function, and the press of the knob
+- key combinations with more than one modifier, mouse functions on a key, and the press of the knob
 - multicolour effects (`-c multi`) and the other repeat modes of macros
 - pulling out the cable while writing, and the offer to write again after it
 - the GMMK PRO ANSI, the newer revision, and firmware other than 0007
