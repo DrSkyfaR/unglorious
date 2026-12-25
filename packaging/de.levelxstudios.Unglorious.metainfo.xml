@@ -82,6 +82,12 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.0" date="2026-12-25">
+      <description>
+        <p>The new command "unglorious restore" writes a backup back to the keyboard. It shows what is different, asks, writes only that and checks it afterwards. Stored settings can only be read by you now, because they contain your macros.</p>
+        <p xml:lang="de">Der neue Befehl „unglorious restore“ schreibt eine Sicherung auf die Tastatur zurück. Er zeigt, was anders ist, fragt nach, schreibt nur das und prüft es danach. Gespeicherte Einstellungen kannst jetzt nur noch du lesen, weil sie deine Makros enthalten.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-23">
       <description>
         <p>Packages for Debian, Ubuntu and Fedora. The ready-made programs keep running after an update of Qt.</p>

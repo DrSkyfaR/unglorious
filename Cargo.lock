@@ -337,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "gmmk-proto"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -357,7 +357,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "hidraw-io"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "libc",
 ]
@@ -600,7 +600,7 @@ dependencies = [
 
 [[package]]
 name = "unglorious-app"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "gmmk-proto",
  "hidraw-io",
@@ -611,7 +611,7 @@ dependencies = [
 
 [[package]]
 name = "unglorious-cli"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "clap",
  "gmmk-proto",
@@ -621,7 +621,7 @@ dependencies = [
 
 [[package]]
 name = "unglorious-core"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "gmmk-proto",
  "hidraw-io",
@@ -632,7 +632,7 @@ dependencies = [
 
 [[package]]
 name = "unglorious-gui"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "clap",
  "cxx",

@@ -1,11 +1,11 @@
 # Development notes
 
-State of 2026-12-23, version 0.1.1. For the use of the app and the list of folders see the [readme](../README.md).
+State of 2026-12-25, version 0.2.0. For the use of the app and the list of folders see the [readme](../README.md).
 
 ## Where things stand
 
-- Lighting, key colours, key bindings, macros, profiles, reading back and backups work on a GMMK PRO ISO with
-  firmware 0007. Each test is listed in [hardware-tests.md](protocol/hardware-tests.md).
+- Lighting, key colours, key bindings, macros, profiles, reading back, backups and restoring them work on a
+  GMMK PRO ISO with firmware 0007. Each test is listed in [hardware-tests.md](protocol/hardware-tests.md).
 - Other devices are only described, not supported. Everything about them comes from static analysis.
 - There is no firmware updater yet.
 
