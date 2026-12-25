@@ -33,3 +33,6 @@ Results on real keyboards. Everything not listed here is known from static analy
 | 2026-12-25 | macro on F9 set to "While held" (`0x0000`) in the app | works; repeats while F9 is held and ends after the release. Not noted: whether the running pass is finished |
 | 2026-12-25 | the same macro set to "Until pressed again" (`0xFFFF`) | works; one short press starts it, a second one stops it. So the table of the vendor application is the wrong way round on 0007 too |
 | 2026-12-25 | the same macro set back to "Once" | a new backup has the same answers as the one from before all tests of this day |
+| 2026-12-25 | `restore` with a backup that is equal to the keyboard | finds nothing to do and writes nothing |
+| 2026-12-25 | `bind f8 mouse:back` in slot 1/1, then `restore`: `0x03`, then `0x01` | works; it names only the key functions of slot 1/1; a new backup has the same answers as the one from before; F8 and the macro on F9 work, the wave keeps its colours and speed |
+| 2026-12-25 | brightness, the colour of W and the macro on F9 changed in slot 1/1, slot 2/1 selected, then one `restore`, which sends a single `0x01` at the end | works; it names exactly these four changes; a new backup has the same answers as the one from before; macro, colours, brightness, typing and knob are normal, the wave keeps its colours and speed |

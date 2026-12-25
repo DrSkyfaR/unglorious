@@ -140,8 +140,7 @@ unglorious unbind capslock
   und in Sicherungen.
 - Farbe und Tempo der Effekte verrät die Tastatur nicht. Unglorious merkt sich, was es geschrieben hat.
 - Bei Firmware vor 0017 lässt sich die Eingabelatenz nur an der Tastatur ändern, mit Fn + D.
-- Beim Zurückschreiben einer Sicherung bleiben Farbe und Tempo der Effekte, wie sie sind. `restore` wurde bisher
-  nur mit einer simulierten Tastatur getestet.
+- Beim Zurückschreiben einer Sicherung bleiben Farbe und Tempo der Effekte, wie sie sind.
 - Unglorious aktualisiert keine Firmware.
 
 ## Deine Tastatur funktioniert nicht?

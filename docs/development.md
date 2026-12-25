@@ -80,7 +80,6 @@ Not tested on hardware yet:
 
 - mouse functions other than "back" on a key
 - multicolour with effects other than Wave 1
-- `restore` with a real keyboard; so far it has only run on the simulated one
 - pulling out the cable while writing, and the offer to write again after it
 - the GMMK PRO ANSI, the newer revision, and firmware other than 0007
 - the `.deb` and `.rpm` packages with a real keyboard

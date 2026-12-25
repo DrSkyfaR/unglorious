@@ -135,8 +135,7 @@ unglorious unbind capslock
   backups.
 - The keyboard does not tell the colour and speed of its effects. Unglorious remembers what it has written.
 - On firmware before 0017 the input latency can only be changed on the keyboard, with Fn + D.
-- A restored backup leaves the colour and speed of the effects as they are. `restore` has only been tested with
-  a simulated keyboard so far.
+- A restored backup leaves the colour and speed of the effects as they are.
 - Unglorious does not update firmware.
 
 ## Your keyboard does not work?
